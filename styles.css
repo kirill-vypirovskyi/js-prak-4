@@ -1,0 +1,283 @@
+:root {
+  color-scheme: dark;
+  --background: #111314;
+  --surface: #1b1e1f;
+  --text: #f6f6f2;
+  --muted: #a4a8a8;
+  --line: #424849;
+  --accent: #d5f563;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1120px, calc(100% - 64px));
+  margin: 48px auto;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.event-slider {
+  width: 100%;
+  padding: 5px;
+  margin: -5px;
+  box-sizing: content-box;
+}
+
+.event-card {
+  height: auto;
+  min-width: 0;
+}
+
+.poster-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.poster-link:hover {
+  filter: brightness(1.08);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.genre {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.card-title {
+  margin: 8px 0 0;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.swiper-pagination {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto !important;
+}
+
+.swiper-pagination-bullet {
+  display: block;
+  margin: 0 !important;
+  padding: 0;
+  width: 28px;
+  height: 44px;
+  background: transparent;
+  opacity: 1;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.swiper-pagination-bullet::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: auto;
+  background: #747b7d;
+  border-radius: 50%;
+}
+
+.swiper-pagination-bullet-active::before {
+  background: var(--accent);
+}
+
+.slider-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider-button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--background);
+}
+
+.slider-button:focus-visible,
+.slider-button.focused {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.arrow-icon {
+  width: 24px !important;
+  height: 24px !important;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.modal-arrow {
+  position: absolute;
+  top: calc(50% - 22px);
+}
+
+.modal-prev {
+  left: 30px;
+}
+
+.modal-next {
+  right: 30px;
+}
+
+.gslide-description {
+  position: static !important;
+  padding: 0 !important;
+  flex: none;
+  min-width: min(90vw, 440px);
+  background: var(--surface) !important;
+}
+
+.gslide-title {
+  margin-bottom: 16px !important;
+  color: var(--text) !important;
+  font-family: inherit !important;
+  font-size: 20px !important;
+  font-weight: normal;
+  line-height: 1.3 !important;
+}
+
+.gslide-desc {
+  color: #c3c8c8 !important;
+  font-size: 16px !important;
+}
+
+.gdesc-inner {
+  padding: 22px !important;
+}
+
+.gclose {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  background: #111314bf;
+  border-radius: 6px;
+}
+
+.modal-close-icon {
+  width: 18px !important;
+  height: 18px !important;
+  fill: var(--text);
+}
+
+.modal-poster {
+  width: auto;
+  height: min(62vh, 650px) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100vh - 280px) !important;
+  object-fit: contain;
+}
+
+.film-description {
+  margin: 0 !important;
+}
+
+.film-details {
+  margin: 20px 0 0 !important;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .container {
+    width: calc(100% - 40px);
+    margin-block: 28px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .slider-controls {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .gdesc-inner {
+    padding: 18px !important;
+  }
+}
